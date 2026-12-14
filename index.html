@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8e8">
+<title>50 Little Reasons — For Ale</title>
+<style>
+:root{
+  --pink:#d99aaa; --deep:#9f6576; --cream:#fffaf3; --paper:#fffdf9;
+  --ink:#624c4b; --muted:#9b8582; --line:#f0dadd; --rose:#f7e5e7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  background:radial-gradient(circle at 15% 10%,#fff 0,transparent 32%),
+             linear-gradient(145deg,#f9e9e9,#fff8ef 55%,#f5e3e5);
+  font-family:Georgia,"Times New Roman",serif;
+  display:flex; align-items:center; justify-content:center; padding:26px 16px;
+}
+main{width:min(100%,570px); text-align:center}
+.topline{font:11px/1.5 Arial,sans-serif; letter-spacing:3px; text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(34px,8vw,55px);font-weight:400;line-height:1.08;margin:16px 0 8px;color:#795962}
+h1 em{color:var(--pink);font-weight:400}
+.subtitle{font-size:15px;line-height:1.7;color:var(--muted);margin:0 auto 24px;max-width:360px}
+.panel{
+  background:rgba(255,253,249,.82); border:1px solid rgba(255,255,255,.9);
+  border-radius:25px; padding:clamp(22px,6vw,38px);
+  box-shadow:0 18px 55px rgba(143,94,105,.11); backdrop-filter:blur(8px);
+}
+.counter{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--muted);margin-bottom:18px}
+.envelope-wrap{height:190px;display:grid;place-items:center;position:relative}
+.envelope{
+  width:210px;height:135px;position:relative;cursor:pointer;border:0;background:transparent;
+  filter:drop-shadow(0 10px 10px rgba(160,105,120,.14));transition:transform .25s;
+}
+.envelope:hover{transform:translateY(-5px)}
+.env-base{position:absolute;inset:15px 0 0;background:#e8b9c2;border-radius:7px 7px 12px 12px;overflow:hidden}
+.env-base:before,.env-base:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-base:before{left:0;border-width:0 105px 78px 0;border-color:transparent transparent #dca5b1 transparent}
+.env-base:after{right:0;border-width:78px 105px 0 0;border-color:#efcbd0 transparent transparent transparent}
+.env-flap{position:absolute;top:15px;left:0;width:0;height:0;border-left:105px solid transparent;border-right:105px solid transparent;border-top:78px solid #f1cbd0;transform-origin:top;transition:transform .55s;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:77px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:#bd7d8d;color:white;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 7px #bd7d8d55}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0;transition:opacity .2s}
+.tap{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--deep);margin-top:0}
+.reason-area{min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.reason-number{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--pink);text-transform:uppercase;margin-bottom:14px}
+.reason-text{font-size:clamp(21px,5vw,27px);line-height:1.5;font-weight:400;max-width:390px;margin:0}
+.heart{color:var(--pink);font-size:20px;margin-top:17px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+button.action{
+  border:1px solid #e8c8ce;background:#fff8f5;color:var(--deep);padding:12px 19px;border-radius:30px;
+  font:12px Arial,sans-serif;letter-spacing:.6px;cursor:pointer;transition:.2s
+}
+button.action.primary{background:#c98597;color:white;border-color:#c98597}
+button.action:hover{transform:translateY(-2px);box-shadow:0 5px 15px #b97f8c22}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hidden{display:none!important}
+.progress{height:3px;background:#f3e4e4;border-radius:9px;overflow:hidden;margin:24px 0 0}
+.progress span{display:block;height:100%;width:0;background:#d99aaa;transition:width .3s}
+.footer{font:10px Arial,sans-serif;letter-spacing:1.5px;color:#ae9996;margin-top:22px}
+.music{margin-top:16px}
+.small{font:11px Arial,sans-serif;color:var(--muted);line-height:1.6;margin-top:13px}
+.final-title{font-size:30px;font-weight:400;color:#9f6576;margin:0 0 15px}
+.final-note{font-size:17px;line-height:1.8;margin:0 auto;max-width:400px}
+#startScreen,#letterScreen,#endScreen{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline">A little anniversary surprise</div>
+  <h1>50 Little Reasons<br><em>One Special Person</em></h1>
+  <p class="subtitle">A tiny collection of thoughts, made with love, just for you, Ale.</p>
+
+  <section class="panel" id="startScreen">
+    <div class="counter">MADE ESPECIALLY FOR ALE · 5 MONTHS</div>
+    <div class="envelope-wrap">
+      <button class="envelope" id="startEnvelope" aria-label="Open your first letter">
+        <span class="env-base"></span><span class="env-flap"></span><span class="seal">♥</span>
+      </button>
+    </div>
+    <div class="tap">Tap the envelope to begin</div>
+    <p class="small">Fifty little notes. Take your time and open them one by one.</p>
+    <div class="music">
+      <button class="action" id="musicToggle" type="button">♫ Turn on music</button>
+      <div class="small">Add your own music file named <b>music.mp3</b> to this folder.</div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="letterScreen">
+    <div class="counter" id="counter">01 / 50</div>
+    <div class="reason-area">
+      <div class="reason-number" id="reasonNumber">REASON NO. 01</div>
+      <p class="reason-text" id="reasonText"></p>
+      <div class="heart">♡</div>
+    </div>
+    <div class="actions">
+      <button class="action" id="backBtn" type="button">Back</button>
+      <button class="action primary" id="nextBtn" type="button">Next letter →</button>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="small">One little reason at a time.</div>
+  </section>
+
+  <section class="panel hidden" id="endScreen">
+    <div class="counter">YOU MADE IT TO THE LAST LETTER</div>
+    <div style="font-size:35px;color:#d99aaa;margin:10px 0">♡</div>
+    <h2 class="final-title">And a thousand more to go...</h2>
+    <p class="final-note">50 reasons, 50 little reminders, but only one person I want to give them all to. Thank you for being part of my days and for making these five months meaningful. I hope we keep making more memories, learning each other, and choosing one another through the little things.<br><br>Happy 5th monthsary, Ale. I love you. ♡</p>
+    <div class="actions"><button class="action primary" id="restartBtn" type="button">Read them again</button></div>
+  </section>
+  <div class="footer">CHAPTER 05 · MADE WITH LOVE</div>
+</main>
+
+<audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+<script>
+const reasons = [
+  "Because you make my ordinary days feel special.",
+  "Because I never get tired of talking to you.",
+  "Because your presence means more than you know.",
+  "Because I love sharing little things with you.",
+  "Because you make me smile without even trying.",
+  "Because I can be myself around you.",
+  "Because even simple conversations with you matter to me.",
+  "Because I love hearing about your day.",
+  "Because you have your own way of making me feel better.",
+  "Because getting to know you has been a lovely journey.",
+  "Because you make distance feel a little smaller.",
+  "Because I enjoy our random conversations.",
+  "Because your happiness matters to me.",
+  "Because I like the little details that make you, you.",
+  "Because you give me memories I want to keep.",
+  "Because I love learning new things about you.",
+  "Because you make me look forward to tomorrow.",
+  "Because I appreciate the time you give me.",
+  "Because even a simple message from you can brighten my day.",
+  "Because I love how we have our own little world.",
+  "Because you are someone I want to celebrate.",
+  "Because I can laugh about the silliest things with you.",
+  "Because every memory with you has its own place in my heart.",
+  "Because I like being included in your little stories.",
+  "Because you remind me that love can live in small gestures.",
+  "Because I admire the person you are becoming.",
+  "Because I want to support the things that matter to you.",
+  "Because I love our inside jokes.",
+  "Because you make me curious about all the days ahead.",
+  "Because I am grateful our paths crossed.",
+  "Because I love the way we keep making memories.",
+  "Because you are worth the effort of understanding.",
+  "Because I want to celebrate your little victories.",
+  "Because I care about what makes you happy.",
+  "Because I like having someone to share my thoughts with.",
+  "Because you make some moments unforgettable.",
+  "Because I love the comfort of our familiar conversations.",
+  "Because there is always something new to appreciate about you.",
+  "Because I want to keep growing with you, one day at a time.",
+  "Because you make my world feel a little warmer.",
+  "Because I am thankful for the patience we give each other.",
+  "Because even after misunderstandings, I value what we share.",
+  "Because I want to keep choosing kindness with you.",
+  "Because you inspire me to express what I feel.",
+  "Because I love the little ways we show we care.",
+  "Because five months with you have given me so much to remember.",
+  "Because I am excited for the memories we have yet to make.",
+  "Because you are not perfect, and you don't have to be.",
+  "Because being with you is a story I am glad to be part of.",
+  "Because, out of all the little reasons, you are still my favorite."
+];
+
+const startScreen=document.getElementById("startScreen");
+const letterScreen=document.getElementById("letterScreen");
+const endScreen=document.getElementById("endScreen");
+const envelope=document.getElementById("startEnvelope");
+const counter=document.getElementById("counter");
+const reasonNumber=document.getElementById("reasonNumber");
+const reasonText=document.getElementById("reasonText");
+const progressBar=document.getElementById("progressBar");
+const backBtn=document.getElementById("backBtn");
+const nextBtn=document.getElementById("nextBtn");
+const music=document.getElementById("bgMusic");
+const musicToggle=document.getElementById("musicToggle");
+let current=0;
+
+function showReason(){
+  const n=String(current+1).padStart(2,"0");
+  counter.textContent=`${n} / 50`;
+  reasonNumber.textContent=`REASON NO. ${n}`;
+  reasonText.textContent=reasons[current];
+  progressBar.style.width=`${(current+1)/50*100}%`;
+  backBtn.disabled=current===0;
+  nextBtn.textContent=current===49?"Finish ♡":"Next letter →";
+}
+envelope.addEventListener("click",()=>{
+  startScreen.classList.add("hidden");
+  letterScreen.classList.remove("hidden");
+  current=0;showReason();
+});
+backBtn.addEventListener("click",()=>{if(current>0){current--;showReason();}});
+nextBtn.addEventListener("click",()=>{
+  if(current<49){current++;showReason();}
+  else{letterScreen.classList.add("hidden");endScreen.classList.remove("hidden");}
+});
+document.getElementById("restartBtn").addEventListener("click",()=>{
+  endScreen.classList.add("hidden");letterScreen.classList.remove("hidden");current=0;showReason();
+});
+musicToggle.addEventListener("click",async()=>{
+  try{
+    if(music.paused){await music.play();musicToggle.textContent="♫ Pause music";}
+    else{music.pause();musicToggle.textContent="♫ Turn on music";}
+  }catch(e){musicToggle.textContent="Add music.mp3 first";}
+});
+</script>
+</body>
+</html>
