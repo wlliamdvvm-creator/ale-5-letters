@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Letters for Ale</title>
+<style>
+:root{--pink:#d99aaa;--rose:#b87587;--cream:#fff8f1;--ink:#59454a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff8f1,#f7e5e7);font-family:Georgia,'Times New Roman',serif;color:var(--ink);display:flex;justify-content:center;padding:28px 16px}
+main{width:min(100%,620px);text-align:center}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif;color:#a77b83}
+h1{font-size:clamp(30px,7vw,46px);font-weight:normal;margin:12px 0 8px}
+.subtitle{font:14px Arial,sans-serif;color:#987e7e;line-height:1.7;margin:0 auto 26px;max-width:420px}
+.intro{background:#fffdf9;border:1px solid #f0d9dc;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 8px 24px #9d68721a}
+.intro p{line-height:1.7;margin:0}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.letter{background:#fffdf9;border:1px solid #efd7dc;border-radius:16px;padding:19px 12px;cursor:pointer;color:var(--ink);font:inherit;box-shadow:0 5px 16px #9d687214;transition:.2s}
+.letter:active{transform:scale(.98)}
+.envelope{font-size:31px;display:block;margin-bottom:9px}
+.letter strong{font-size:16px;font-weight:normal;display:block}
+.letter small{font:11px Arial,sans-serif;color:#a17f84;display:block;margin-top:6px}
+#paper{display:none;text-align:left;background:#fffdf9;border:1px solid #efd7dc;border-radius:20px;padding:25px 23px;margin-top:18px;box-shadow:0 8px 24px #9d68721a}
+#paper .number{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b17e8a}
+#paper h2{font-size:27px;font-weight:normal;margin:10px 0 17px}
+#paper p{font-size:17px;line-height:1.85;white-space:pre-line}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.actions button,.music{border:1px solid #dcbac1;background:#fff9f7;border-radius:30px;padding:11px 18px;color:#795761;font:13px Arial,sans-serif;cursor:pointer}
+#back{display:none}
+footer{font:12px Arial,sans-serif;color:#a88b8d;margin:25px 0 8px}
+@media(max-width:390px){.letters{gap:9px}.letter{padding:16px 8px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">a little something for us</div>
+  <h1>Five Letters for You</h1>
+  <p class="subtitle">Five months, five little letters, and so many things I still want to tell you.</p>
+  <section class="intro"><p>Hi, Ale. I made these little letters for you. Open them one by one, whenever you feel like reading something from me. ♡</p></section>
+  <div class="letters" id="letters">
+    <button class="letter" onclick="openLetter(0)"><span class="envelope">✉️</span><strong>A Little Thank You</strong><small>letter no. 01</small></button>
+    <button class="letter" onclick="openLetter(1)"><span class="envelope">💌</span><strong>The Little Things</strong><small>letter no. 02</small></button>
+    <button class="letter" onclick="openLetter(2)"><span class="envelope">✉️</span><strong>When You Miss Me</strong><small>letter no. 03</small></button>
+    <button class="letter" onclick="openLetter(3)"><span class="envelope">💌</span><strong>For The Hard Days</strong><small>letter no. 04</small></button>
+    <button class="letter" onclick="openLetter(4)" style="grid-column:1/-1"><span class="envelope">✉️</span><strong>Our Next Chapter</strong><small>letter no. 05</small></button>
+  </div>
+  <section id="paper">
+    <div class="number" id="number"></div>
+    <h2 id="heading"></h2>
+    <p id="message"></p>
+    <div class="actions">
+      <button onclick="previousLetter()">← Previous</button>
+      <button onclick="nextLetter()">Next →</button>
+      <button onclick="showLetters()">All letters</button>
+    </div>
+  </section>
+  <div style="margin-top:20px"><button class="music" onclick="toggleMusic()">♫ Play / Pause music</button></div>
+  <audio id="song" loop><source src="music.mp3" type="audio/mpeg"></audio>
+  <footer>made with love, for our five months ♡</footer>
+</main>
+<script>
+const letters=[
+{title:"A Little Thank You",text:"Thank you for being part of my days and for making ordinary moments feel a little more special. Thank you for every conversation, every laugh, and every little effort you make. I may not always say it perfectly, but I really appreciate having you in my life.\n\nI hope you know that you matter to me, Ale. More than these words can explain. ♡"},
+{title:"The Little Things",text:"It's often the little things that stay with me the most: the random conversations, the silly jokes, the way we can talk about almost anything, and the small moments that become memories.\n\nMaybe they seem simple, but they mean a lot to me. I hope we keep collecting more of these little moments together."},
+{title:"When You Miss Me",text:"If you ever miss me, come back to these words for a little reminder: someone is thinking of you and wishing you a good day.\n\nEven when we're busy doing our own things, I hope you remember that you're appreciated. Sending you the warmest thoughts, wherever you are. ♡"},
+{title:"For The Hard Days",text:"Not every day will be easy, and that's okay. You don't have to have everything figured out all the time. I hope you give yourself the same patience and kindness that you give to other people.\n\nWhatever today feels like, I hope tomorrow is gentler. I'm always cheering for you and for all the things you want to achieve."},
+{title:"Our Next Chapter",text:"Five months have passed, and there's still so much ahead of us. I don't know exactly what every next chapter will look like, but I hope it brings us more laughter, more understanding, and more memories to keep.\n\nThank you for these five months, Ale. Here's to the little things we've shared and the many good moments still waiting for us. Happy five months. I love you. ♡"}
+];
+let current=0;
+function openLetter(i){current=i;document.getElementById('letters').style.display='none';document.getElementById('paper').style.display='block';document.getElementById('number').textContent='LETTER NO. 0'+(i+1);document.getElementById('heading').textContent=letters[i].title;document.getElementById('message').textContent=letters[i].text;document.getElementById('back').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'});}
+function showLetters(){document.getElementById('paper').style.display='none';document.getElementById('letters').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
+function nextLetter(){openLetter((current+1)%letters.length)}
+function previousLetter(){openLetter((current+letters.length-1)%letters.length)}
+function toggleMusic(){const a=document.getElementById('song');if(a.paused)a.play().catch(()=>alert('Tambahkan file musik bernama music.mp3 ke folder yang sama dengan HTML ini.'));else a.pause();}
+</script>
+</body>
+</html>
